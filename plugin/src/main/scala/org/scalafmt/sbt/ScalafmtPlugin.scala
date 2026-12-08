@@ -11,6 +11,7 @@ import sbt.util.CacheImplicits.*
 import sbt.util.{CacheStoreFactory, FileInfo, Level}
 import sbt.{given, *}
 
+import scala.annotation.nowarn
 import scala.util.*
 
 import org.scalafmt.interfaces.*
@@ -602,7 +603,7 @@ object ScalafmtPlugin extends AutoPlugin {
 
   def scalafmtConfigSettings(conf: Configuration) = inConfig(conf)(Seq(
     scalafmt := getScalafmtSourcesTask(scalafmtTask).value,
-    scalafmtIncremental := scalafmt.value,
+    (scalafmtIncremental := scalafmt.value): @nowarn("cat=deprecation"),
     scalafmtSbt := getScalafmtSbtTasks(scalafmtSbtTask).value,
     scalafmtCheck := getScalafmtSourcesTask(scalafmtCheckTask).value,
     scalafmtSbtCheck := getScalafmtSbtTasks(scalafmtSbtCheckTask).value,
