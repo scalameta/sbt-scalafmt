@@ -106,6 +106,7 @@ object ScalafmtPlugin extends AutoPlugin {
   private val scalafmtNoThrow =
     taskKey[Unit]("Format Scala sources with scalafmt, ignore failures.")
 
+  @transient
   private val scalafmtSbtCheckOnLoad =
     taskKey[Unit]("Run scalafmtSbtCheck on load, warning instead of failing.")
 
