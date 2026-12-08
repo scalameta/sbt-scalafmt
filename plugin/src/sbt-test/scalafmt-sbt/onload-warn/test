@@ -1,3 +1,7 @@
 # warn mode: load succeeds (warning only), build file left unformatted
 > show name
 $ must-mirror project/Foo.scala expected/Foo.scala
+# a later load checks the build files again
+> clearOnLoadLog
+> reload
+> checkOnLoadLog
