@@ -22,27 +22,27 @@ inThisBuild(List(
     dynverGitDescribeOutput.value.mkVersion(dynVer, curVersion)
   },
   organization := "org.scalameta",
-  homepage := Some(url("https://github.com/scalameta/sbt-scalafmt")),
+  homepage := Some(uri("https://github.com/scalameta/sbt-scalafmt")),
   licenses :=
-    Seq("Apache-2.0" -> url("http://www.apache.org/licenses/LICENSE-2.0")),
+    Seq("Apache-2.0" -> uri("http://www.apache.org/licenses/LICENSE-2.0")),
   developers := List(
     Developer(
       "poslegm",
       "Mikhail Chugunkov",
       "poslegm@gmail.com",
-      url("https://chugunkov.website/"),
+      uri("https://chugunkov.website/"),
     ),
     Developer(
       "olafurpg",
       "Ólafur Páll Geirsson",
       "olafurpg@gmail.com",
-      url("https://geirsson.com"),
+      uri("https://geirsson.com"),
     ),
     Developer(
       "tanishiking",
       "Rikito Taniguchi",
       "rikiriki1238@gmail.com",
-      url("https://github.com/tanishiking/"),
+      uri("https://github.com/tanishiking/"),
     ),
   ),
   scalaVersion := scala2,
@@ -56,6 +56,9 @@ onLoadMessage :=
   s"Welcome to sbt-scalafmt ${version.value} (scalafmt $scalafmtVersion)"
 
 def isScala3 = Def.setting(scalaBinaryVersion.value == "3")
+
+def fatalWarnings(config: Configuration) = config / compile / scalacOptions ++=
+  List("-deprecation", "-feature", "-Werror")
 
 lazy val plugin = project.enablePlugins(SbtPlugin, ScriptedPlugin).settings(
   moduleName := "sbt-scalafmt",
@@ -88,6 +91,8 @@ lazy val plugin = project.enablePlugins(SbtPlugin, ScriptedPlugin).settings(
   },
   scalacOptions += { if (isScala3.value) "-release:17" else "-release:8" },
   scalacOptions ++= { if (isScala3.value) Nil else List("-Xsource:3") },
+  fatalWarnings(Compile),
+  fatalWarnings(Test),
 )
 
 // For some reason, it doesn't work if this is defined in globalSettings in PublishPlugin.
