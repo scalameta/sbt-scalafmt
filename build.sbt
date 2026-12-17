@@ -78,6 +78,10 @@ lazy val plugin = project.enablePlugins(SbtPlugin, ScriptedPlugin).settings(
   },
   scriptedBufferLog := false,
   scriptedLaunchOpts += s"-Dplugin.version=${version.value}",
+  // scripted runs java, not the sbt script, so its builds miss SBT_OPTS
+  scriptedLaunchOpts ++=
+    List("sbt.override.build.repos", "sbt.repository.config")
+      .flatMap(k => sys.props.get(k).map(v => s"-D$k=$v")),
   // For compat reasons we have this in here to ensure we are testing against 1.2.8
   // We honestly probably don't need to, so if this ever causes issues, rip it out.
   pluginCrossBuild / sbtVersion := {
